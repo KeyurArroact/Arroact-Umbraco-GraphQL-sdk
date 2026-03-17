@@ -1,0 +1,54 @@
+{
+  "name": "arroact-umbraco-graphql-sdk",
+  "version": "1.0.1",
+  "description": "TypeScript SDK for Umbraco GraphQL headless CMS integration",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "tsc --noEmit",
+    "clean": "node -e \"require('fs').rmSync('dist', {recursive: true, force: true})\""
+  },
+  "keywords": [
+    "umbraco",
+    "graphql",
+    "headless",
+    "cms",
+    "sdk",
+    "typescript"
+  ],
+  "author": {
+    "name": "Arroact",
+    "email": "your-email@example.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KeyurArroact/arroact-headless-platform.git",
+    "directory": "packages/Arroact-Umbraco-GraphQL-sdk"
+  },
+  "homepage": "https://github.com/KeyurArroact/arroact-headless-platform#readme",
+  "bugs": {
+    "url": "https://github.com/KeyurArroact/arroact-headless-platform/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3"
+  },
+  "peerDependencies": {
+    "graphql": "^16.0.0"
+  },
+  "dependencies": {
+    "graphql-request": "^6.1.0"
+  }
+}
