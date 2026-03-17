@@ -1,6 +1,6 @@
 {
   "name": "arroact-umbraco-graphql-sdk",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "TypeScript SDK for Umbraco GraphQL headless CMS integration",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -26,17 +26,16 @@
   ],
   "author": {
     "name": "Arroact",
-    "email": "your-email@example.com"
+    "email": "keyur@arroact.com"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/KeyurArroact/arroact-headless-platform.git",
-    "directory": "packages/Arroact-Umbraco-GraphQL-sdk"
+    "url": "git+https://github.com/KeyurArroact/Arroact-Umbraco-GraphQL-sdk.git"
   },
-  "homepage": "https://github.com/KeyurArroact/arroact-headless-platform#readme",
+  "homepage": "https://github.com/KeyurArroact/Arroact-Umbraco-GraphQL-sdk#readme",
   "bugs": {
-    "url": "https://github.com/KeyurArroact/arroact-headless-platform/issues"
+    "url": "https://github.com/KeyurArroact/Arroact-Umbraco-GraphQL-sdk/issues"
   },
   "publishConfig": {
     "access": "public"
