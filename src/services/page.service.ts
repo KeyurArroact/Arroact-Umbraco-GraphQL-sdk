@@ -12,7 +12,7 @@ export class PageService {
   async getPageBySlug(slug: string): Promise<PageModel | null> {
     const url = slug.startsWith('/') ? slug : `/${slug}`;
     const response = await this.client.request<{
-      contentByUrl: {
+      content: Array<{
         id: string;
         name: string;
         contentType: string;
@@ -21,19 +21,19 @@ export class PageService {
         createDate?: string;
         updateDate?: string;
         parentId?: string | null;
-      };
+      }>;
     }>(GET_PAGE_BY_SLUG, { url });
 
-    if (!response.contentByUrl) {
+    if (!response.content?.length) {
       return null;
     }
 
-    return mapGraphQLToPageModel(response.contentByUrl);
+    return mapGraphQLToPageModel(response.content[0]);
   }
 
   async getContentById(id: string): Promise<PageModel | null> {
     const response = await this.client.request<{
-      contentById: {
+      content: Array<{
         id: string;
         name: string;
         contentType: string;
@@ -42,29 +42,29 @@ export class PageService {
         createDate?: string;
         updateDate?: string;
         parentId?: string | null;
-      };
+      }>;
     }>(GET_CONTENT_BY_ID, { id });
 
-    if (!response.contentById) {
+    if (!response.content?.length) {
       return null;
     }
 
-    return mapGraphQLToPageModel(response.contentById);
+    return mapGraphQLToPageModel(response.content[0]);
   }
 
   async getRootChildren(rootId: string, options?: QueryOptions): Promise<PageModel[]> {
     const variables: any = { id: rootId };
-    
+
     if (options?.first !== undefined) variables.first = options.first;
     if (options?.skip !== undefined) variables.skip = options.skip;
     if (options?.where !== undefined) variables.where = options.where;
     if (options?.orderBy !== undefined) {
-      variables.orderBy = [{ direction: options.orderBy }];
+      variables.orderBy = [{ name: options.orderBy }];
     }
     if (options?.orderByProperty !== undefined) variables.orderByProperty = options.orderByProperty;
 
     const response = await this.client.request<{
-      contentById: {
+      content: Array<{
         children: {
           items: Array<{
             id: string;
@@ -77,30 +77,33 @@ export class PageService {
             parentId?: string | null;
           }>;
         };
-      };
+      }>;
     }>(GET_ROOT_CHILDREN, variables);
 
-    if (!response.contentById?.children?.items) {
+    if (!response.content?.[0]?.children?.items) {
       return [];
     }
 
-    return response.contentById.children.items.map(mapGraphQLToPageModel);
+    return response.content[0].children.items.map(mapGraphQLToPageModel);
   }
 
-  async getPageBySlugWithOptions(slug: string, options?: QueryOptions): Promise<{ page: PageModel | null; children: PageModel[] }> {
+  async getPageBySlugWithOptions(
+    slug: string,
+    options?: QueryOptions
+  ): Promise<{ page: PageModel | null; children: PageModel[] }> {
     const url = slug.startsWith('/') ? slug : `/${slug}`;
     const variables: any = { url };
-    
+
     if (options?.first !== undefined) variables.first = options.first;
     if (options?.skip !== undefined) variables.skip = options.skip;
     if (options?.where !== undefined) variables.where = options.where;
     if (options?.orderBy !== undefined) {
-      variables.orderBy = [{ direction: options.orderBy }];
+      variables.orderBy = [{ name: options.orderBy }];
     }
     if (options?.orderByProperty !== undefined) variables.orderByProperty = options.orderByProperty;
 
     const response = await this.client.request<{
-      contentByUrl: {
+      content: Array<{
         id: string;
         name: string;
         contentType: string;
@@ -121,15 +124,15 @@ export class PageService {
             parentId?: string | null;
           }>;
         };
-      };
+      }>;
     }>(GET_PAGE_BY_SLUG_WITH_OPTIONS, variables);
 
-    if (!response.contentByUrl) {
+    if (!response.content?.length) {
       return { page: null, children: [] };
     }
 
-    const page = mapGraphQLToPageModel(response.contentByUrl);
-    const children = response.contentByUrl.children?.items?.map(mapGraphQLToPageModel) || [];
+    const page = mapGraphQLToPageModel(response.content[0]);
+    const children = response.content[0].children?.items?.map(mapGraphQLToPageModel) || [];
 
     return { page, children };
   }

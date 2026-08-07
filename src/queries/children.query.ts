@@ -9,7 +9,7 @@ export const GET_ROOT_CHILDREN = gql`
     $orderBy: [ContentNodeSortInput]
     $orderByProperty: PropertySortInput
   ) {
-    contentById(id: $id) {
+    content(id: $id) {
       children(
         first: $first
         skip: $skip
@@ -45,7 +45,7 @@ export const GET_PAGE_BY_SLUG_WITH_OPTIONS = gql`
     $orderBy: [ContentNodeSortInput]
     $orderByProperty: PropertySortInput
   ) {
-    contentByUrl(url: $url) {
+    content(url: $url) {
       id
       name
       contentType

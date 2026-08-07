@@ -2,7 +2,7 @@ import { gql } from 'graphql-request';
 
 export const GET_CONTENT_BY_ID = gql`
   query GetContentById($id: UUID!) {
-    contentById(id: $id) {
+    content(id: $id) {
       id
       name
       contentType
